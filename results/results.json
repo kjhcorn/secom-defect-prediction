@@ -1,0 +1,167 @@
+{
+ "wafers": 1567,
+ "fails": 104,
+ "fail_rate_pct": 6.6,
+ "period": [
+  "2008-07-19 11:55:00",
+  "2008-10-17 06:07:00"
+ ],
+ "weekly_fail_rate_pct": [
+  23.1,
+  9.5,
+  20.8,
+  13.0,
+  13.7,
+  10.6,
+  4.1,
+  1.5,
+  4.2,
+  3.2,
+  2.4,
+  8.9,
+  5.8,
+  1.1
+ ],
+ "split": {
+  "train_until": "2008-09-26 02:26:00",
+  "train_fails": 78,
+  "train_n": 1096,
+  "test_fails": 26,
+  "test_n": 471,
+  "train_fail_rate_pct": 7.1,
+  "test_fail_rate_pct": 5.5
+ },
+ "sensor_audit": {
+  "total": 590,
+  "constant": 122,
+  "missing_over_50pct": 24,
+  "exact_duplicates": 0,
+  "kept": 444
+ },
+ "baseline_random_pr_auc": 0.055,
+ "models": [
+  {
+   "model": "결측 개수만",
+   "pr_auc": 0.057,
+   "pr_auc_ci": [
+    0.037,
+    0.082
+   ],
+   "roc_auc": 0.486,
+   "recall_top10pct": 0.0,
+   "recall_top20pct": 0.077
+  },
+  {
+   "model": "로지스틱(L1)",
+   "pr_auc": 0.07,
+   "pr_auc_ci": [
+    0.042,
+    0.135
+   ],
+   "roc_auc": 0.53,
+   "recall_top10pct": 0.154,
+   "recall_top20pct": 0.231
+  },
+  {
+   "model": "랜덤포레스트",
+   "pr_auc": 0.068,
+   "pr_auc_ci": [
+    0.043,
+    0.116
+   ],
+   "roc_auc": 0.565,
+   "recall_top10pct": 0.077,
+   "recall_top20pct": 0.269
+  },
+  {
+   "model": "그래디언트 부스팅",
+   "pr_auc": 0.08,
+   "pr_auc_ci": [
+    0.046,
+    0.167
+   ],
+   "roc_auc": 0.575,
+   "recall_top10pct": 0.154,
+   "recall_top20pct": 0.346
+  }
+ ],
+ "random_split_gb": {
+  "pr_auc": 0.219,
+  "roc_auc": 0.755,
+  "test_fail_rate_pct": 4.2
+ },
+ "random_split_time_only": {
+  "roc_auc": 0.687,
+  "pr_auc": 0.1
+ },
+ "walk_forward_expanding": {
+  "n": 985,
+  "fails": 42,
+  "roc_auc": 0.581,
+  "pr_auc": 0.109,
+  "random_pr_auc": 0.043
+ },
+ "walk_forward_last4weeks": {
+  "n": 985,
+  "fails": 42,
+  "roc_auc": 0.5,
+  "pr_auc": 0.042,
+  "random_pr_auc": 0.043
+ },
+ "best_model": "그래디언트 부스팅",
+ "cost_thresholds": {
+  "5": {
+   "inspect_share": 0.0,
+   "missed": 26,
+   "false_alarm": 0,
+   "caught": 0,
+   "cost": 130,
+   "cost_vs_no_inspection_pct": 0.0,
+   "random_inspection_cost": 130.0,
+   "cost_vs_random_inspection_pct": 0.0
+  },
+  "10": {
+   "inspect_share": 0.03,
+   "missed": 24,
+   "false_alarm": 12,
+   "caught": 2,
+   "cost": 252,
+   "cost_vs_no_inspection_pct": -3.1,
+   "random_inspection_cost": 265.6,
+   "cost_vs_random_inspection_pct": -5.1
+  },
+  "20": {
+   "inspect_share": 0.38,
+   "missed": 12,
+   "false_alarm": 165,
+   "caught": 14,
+   "cost": 405,
+   "cost_vs_no_inspection_pct": -22.1,
+   "random_inspection_cost": 491.5,
+   "cost_vs_random_inspection_pct": -17.6
+  },
+  "50": {
+   "inspect_share": 0.5,
+   "missed": 10,
+   "false_alarm": 220,
+   "caught": 16,
+   "cost": 720,
+   "cost_vs_no_inspection_pct": -44.6,
+   "random_inspection_cost": 872.5,
+   "cost_vs_random_inspection_pct": -17.5
+  }
+ },
+ "l1_selected_sensors": 68,
+ "l1_top_sensors": {
+  "s059": 0.829,
+  "s129": 0.393,
+  "s064": 0.371,
+  "s280": -0.276,
+  "s021": 0.224,
+  "s460": 0.209,
+  "s279": -0.198,
+  "s445": 0.172,
+  "s488": -0.158,
+  "s225": -0.154
+ }
+}
